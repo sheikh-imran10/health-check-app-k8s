@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: health-check-app-deploy
+  labels:
+    app: health-check-app-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: health-check-app-pod
+  template:
+    metadata:
+      labels:
+        app: health-check-app-pod
+    spec:
+      containers:
+        - name: health-check-app-container
+          image: imransheikh007/health-check-app:v1.0.0
+          ports:
+            - containerPort: 5000
+          env:
+            - name: FLASK_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: health-check-app-config
+                  key: FLASK_ENV
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: health-check-app-secret
+                  key: secret-key
+            # - configMapKeyRef:
+            #     name: health-check-app-config
+            #     key: FLASK_ENV
+            #   secretKeyRef:
+            #     name: health-check-app-secret
+            #     key: secret-key
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"

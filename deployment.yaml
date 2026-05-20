@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: health-check-app-container
-          image: imransheikh007/health-check-app:v1.0.0
+          image: imransheikh007/health-check-app:v1.0.2
           ports:
             - containerPort: 5000
           env:

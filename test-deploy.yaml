@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-liveness-failure
+  namespace: health-monitoring
+  labels:
+    app: test-liveness-failure
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-liveness-failure
+  template:
+    metadata:
+      labels:
+        app: test-liveness-failure
+    spec:
+      containers:
+      - name: test-liveness-failure-container
+        image: alpine:latest
+        command: ["/bin/sh", "-c", "sleep 3600"]
+        livenessProbe:
+          httpGet:
+            path: /api/health/     
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          failureThreshold: 3

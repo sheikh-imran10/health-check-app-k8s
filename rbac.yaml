@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: health-monitor
+  namespace: health-monitoring
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: health-monitor-role
+  namespace: health-monitoring
+rules:
+  # 1. Permission to watch and stream events
+  - apiGroups: [""]
+    resources:
+      - events
+    verbs:
+      - get
+      - list
+      - watch
+
+  # 2. FIX: Added permission for the script to inspect Pod labels and metadata
+  - apiGroups: [""]
+    resources:
+      - pods
+    verbs:
+      - get
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: health-monitor-rolebinding
+  namespace: health-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: health-monitor-role
+subjects:
+  - kind: ServiceAccount
+    name: health-monitor
+    namespace: health-monitoring

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: health-monitor
+  namespace: health-monitoring
+  labels:
+    app: health-monitor
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: health-monitor
+
+  template:
+    metadata:
+      labels:
+        app: health-monitor
+
+    spec:
+      serviceAccountName: health-monitor
+
+      containers:
+      - image: imransheikh007/health-check-monitor-app:v1.0.1
+        name: health-monitor
+        
+        # envFrom:
+        # - secretRef:
+        #     name: health-monitor-secret
+
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+
+          limits:
+            cpu: 200m
+            memory: 256Mi
